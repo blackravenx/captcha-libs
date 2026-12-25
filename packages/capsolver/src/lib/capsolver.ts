@@ -23,7 +23,8 @@ import type {
   ImageToTextSolution,
   ReCaptchaV2ClassificationSolution,
   FunCaptchaClassificationSolution,
-  VisionEngineSolution
+  VisionEngineSolution,
+  AntiBotdeflectorTaskProxyLessSolution
 } from "./Solution";
 
 import type {
@@ -68,7 +69,8 @@ import type {
   ReCaptchaV2Classification,
   VisionEngine,
   AntiTurnstileTaskProxyLess,
-  FunCaptchaTask
+  FunCaptchaTask,
+  AntiBotdeflectorTaskProxyLess
 } from "./Requests";
 
 import type { CapSolverSolution } from "./Solution/_BaseSolution";
@@ -129,7 +131,8 @@ export class CapSolver extends CaptchaClient<CapSolverCreateTaskResponse, Reques
   public async getBalance (): Promise<CapSolverBalanceSuccessResponse> {
     const body = await fetch(`${this.baseUrl}/getBalance`, {
       "body": JSON.stringify({ "clientKey": this.clientKey }),
-      "method": "POST"
+      "method": "POST",
+      "headers": { "Content-Type": "application/json" }
     });
 
     const response = await body.json() as CapSolverBalanceResponse;
@@ -330,6 +333,12 @@ export class CapSolver extends CaptchaClient<CapSolverCreateTaskResponse, Reques
   public async solve (request: VisionEngine): Promise<CapSolverSolution<VisionEngineSolution>>;
 
   /**
+  * @param {AntiBotdeflectorTaskProxyLess} request - task payload to create task
+  * @return {Promise<CapSolverSolution<AntiBotdeflectorTaskProxyLessSolution>>} - response of createTask
+  */
+  public async solve (request: AntiBotdeflectorTaskProxyLess): Promise<CapSolverSolution<AntiBotdeflectorTaskProxyLessSolution>>;
+
+  /**
   * @param {Requests} request - task payload to create task
   * @return {Promise<CapSolverSolution<TSolution>>} - response of createTask
   */
@@ -441,7 +450,10 @@ export class CapSolver extends CaptchaClient<CapSolverCreateTaskResponse, Reques
     try {
       while (!isAborted) {
         const response = await fetch(`${this.baseUrl}/getTaskResult`, {
-          "body": JSON.stringify({ "taskId": createTaskResponse.taskId }),
+          "body": JSON.stringify({
+            "taskId": createTaskResponse.taskId,
+            "clientKey": this.clientKey
+          }),
           "method": "POST",
           "headers": { "Content-Type": "application/json" },
           "signal": abortSignal

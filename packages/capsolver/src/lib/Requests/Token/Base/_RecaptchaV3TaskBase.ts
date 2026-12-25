@@ -47,7 +47,7 @@ export abstract class RecaptchaV3TaskBase extends BaseTask implements RecaptchaV
    * @param {string} [params.proxyPort] - proxyPort
    * @param {string} [params.proxyType] - proxyType
    */
-  constructor ({ apiDomain, cookies, websiteKey, websiteURL, pageAction, proxy, minScore, enterprisePayload, userAgent, proxyAddress, proxyPort, proxyType, proxyLogin, proxyPassword, anchor, reload }: RecaptchaV3TaskBaseParams, type: TaskTypes) {
+  constructor ({ apiDomain, cookies, websiteKey, websiteURL, pageAction, proxy, minScore, enterprisePayload, userAgent, proxyAddress, proxyPort, proxyType, proxyLogin, proxyPassword, anchor, reload, isSession }: RecaptchaV3TaskBaseParams, type: TaskTypes) {
     super({ type });
 
     this.apiDomain = apiDomain;
@@ -81,6 +81,8 @@ export abstract class RecaptchaV3TaskBase extends BaseTask implements RecaptchaV
     this.reload = reload;
 
     this.anchor = anchor;
+
+    this.isSession = isSession;
   }
 
   /**

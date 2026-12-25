@@ -28,6 +28,8 @@ import { GeeTestV4TaskSolution } from "./GeeTestV4TaskSolution";
 
 import { ReCaptchaV3TaskSolution } from "./ReCaptchaV3TaskSolution";
 
+import { AntiBotdeflectorTaskProxyLessSolution } from "./AntiBotdeflectorTaskProxyLessSolution";
+
 export {
   AntiAkamaiPowTaskSolution,
   AntiAkamaiSensorTaskSolution,
@@ -43,5 +45,6 @@ export {
   HCaptchaTaskSolution,
   MtCaptchaTaskSolution,
   ReCaptchaV2TaskSolution,
-  ReCaptchaV3TaskSolution
+  ReCaptchaV3TaskSolution,
+  AntiBotdeflectorTaskProxyLessSolution
 };
