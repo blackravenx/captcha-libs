@@ -66,7 +66,6 @@ export class ImageToTextTask extends BaseTask implements ImageToTextParams, _IsT
    * @see {@link https://docs.capsolver.com/guide/recognition/ImageToTextTask.html}
    * @param {Object} params - ImageToTextParams
    * @param {string} [params.body] - base64 encoded content of the image (no newlines) (no data:image/*; base64, content
-   * @param {boolean=} [params.isCaseSensitive] - Case sensitive or not
    * @param {ImageToTextModules=} [params.module] - Specifies the module. Currently, the supported modules are common and queueit
    * @param {number=} [params.score] - 0.8 ~ 1, Identify the matching degree. If the recognition rate is not within the range, no deduction
    * @param {string} [params.websiteURL] - Page source url to improve accuracy
@@ -90,11 +89,6 @@ export class ImageToTextTask extends BaseTask implements ImageToTextParams, _IsT
    * @type {string} body - base64 encoded content of the image (no newlines) (no data:image/*; base64, content
    */
   body: string;
-
-  /**
-   * @type {boolean=} case - Case sensitive or not
-   */
-  case?: boolean;
 
   /**
    * @type {ImageToTextModules=} module - Specifies the module. Currently, the supported modules are common and queueit
