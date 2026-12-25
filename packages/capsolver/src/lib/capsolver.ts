@@ -334,7 +334,7 @@ export class CapSolver extends CaptchaClient<CapSolverCreateTaskResponse, Reques
 
   /**
   * @param {AntiBotdeflectorTaskProxyLess} request - task payload to create task
-  * @return {Promise<CapSolverSolution<VisionEngineSolution>>} - response of createTask
+  * @return {Promise<CapSolverSolution<AntiBotdeflectorTaskProxyLessSolution>>} - response of createTask
   */
   public async solve (request: AntiBotdeflectorTaskProxyLess): Promise<CapSolverSolution<AntiBotdeflectorTaskProxyLessSolution>>;
 
