@@ -45,7 +45,7 @@ export interface BaseParams {
   "type": TaskTypes;
 }
 
-type ProxyTypes = "http" | "https" | "socks5";
+type ProxyTypes = "http" | "https" | "socks5" | "socks4";
 
 export interface ProxyCredentials {
   "proxyAddress": string;
