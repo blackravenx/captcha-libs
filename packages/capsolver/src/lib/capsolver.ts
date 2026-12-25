@@ -23,7 +23,8 @@ import type {
   ImageToTextSolution,
   ReCaptchaV2ClassificationSolution,
   FunCaptchaClassificationSolution,
-  VisionEngineSolution
+  VisionEngineSolution,
+  AntiBotdeflectorTaskProxyLessSolution
 } from "./Solution";
 
 import type {
@@ -68,7 +69,8 @@ import type {
   ReCaptchaV2Classification,
   VisionEngine,
   AntiTurnstileTaskProxyLess,
-  FunCaptchaTask
+  FunCaptchaTask,
+  AntiBotdeflectorTaskProxyLess
 } from "./Requests";
 
 import type { CapSolverSolution } from "./Solution/_BaseSolution";
@@ -329,6 +331,12 @@ export class CapSolver extends CaptchaClient<CapSolverCreateTaskResponse, Reques
   * @return {Promise<CapSolverSolution<VisionEngineSolution>>} - response of createTask
   */
   public async solve (request: VisionEngine): Promise<CapSolverSolution<VisionEngineSolution>>;
+
+  /**
+  * @param {AntiBotdeflectorTaskProxyLess} request - task payload to create task
+  * @return {Promise<CapSolverSolution<VisionEngineSolution>>} - response of createTask
+  */
+  public async solve (request: AntiBotdeflectorTaskProxyLess): Promise<CapSolverSolution<AntiBotdeflectorTaskProxyLessSolution>>;
 
   /**
   * @param {Requests} request - task payload to create task
