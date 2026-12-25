@@ -1,5 +1,13 @@
 # @captcha-libs/capsolver
 
+## 2.2.2
+
+### Patch Changes
+
+- d25841f: feat: add botdeflector
+- 26a22ed: chore: update readme
+- 4019a9e: fix: missing clientKey in getTaskResult, fix in types, jsdoc
+
 ## 2.2.0
 
 ### Minor Changes

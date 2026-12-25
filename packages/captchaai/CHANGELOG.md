@@ -1,5 +1,11 @@
 # @captcha-libs/captchaai
 
+## 1.1.1
+
+### Patch Changes
+
+- 26a22ed: chore: update readme
+
 ## 1.1.0
 
 ### Minor Changes

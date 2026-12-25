@@ -1,6 +1,6 @@
 {
   "name": "@captcha-libs/solvecha",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "scripts": {
     "lint": "eslint --config ./eslint.config.js --fix  --ignore-pattern '**/node_modules/**'  --ignore-pattern '**/dist/**'  --ignore-pattern '**/*.json/**' .",
     "test": "vitest run .",
