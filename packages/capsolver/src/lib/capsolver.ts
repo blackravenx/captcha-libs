@@ -129,7 +129,8 @@ export class CapSolver extends CaptchaClient<CapSolverCreateTaskResponse, Reques
   public async getBalance (): Promise<CapSolverBalanceSuccessResponse> {
     const body = await fetch(`${this.baseUrl}/getBalance`, {
       "body": JSON.stringify({ "clientKey": this.clientKey }),
-      "method": "POST"
+      "method": "POST",
+      "headers": { "Content-Type": "application/json" }
     });
 
     const response = await body.json() as CapSolverBalanceResponse;
@@ -441,7 +442,10 @@ export class CapSolver extends CaptchaClient<CapSolverCreateTaskResponse, Reques
     try {
       while (!isAborted) {
         const response = await fetch(`${this.baseUrl}/getTaskResult`, {
-          "body": JSON.stringify({ "taskId": createTaskResponse.taskId }),
+          "body": JSON.stringify({
+            "taskId": createTaskResponse.taskId,
+            "clientKey": this.clientKey
+          }),
           "method": "POST",
           "headers": { "Content-Type": "application/json" },
           "signal": abortSignal
